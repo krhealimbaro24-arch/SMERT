@@ -1,0 +1,41 @@
+SMERT/
+│
+├── index.php
+├── login.php - login for admin/responder
+├── logout.php
+│
+├── admin/
+│   ├── dashboard.php
+│   ├── incidents.php - with notification
+│   ├── users.php - create user responder/crud
+│   ├── reports.php
+│   └── settings.php
+│
+├── responder/
+│   ├── dashboard.php - with notification
+│   ├── incidents.php
+│   └── update_status.php
+│
+├── api/
+│   ├── facebook.php
+│   ├── incidents.php
+│   ├── notifications.php
+│   └── locations.php
+│
+├── config/
+│   └── database.php
+│
+├── includes/
+│   ├── header.php - the header here only
+│   ├── footer.php
+│   └── auth.php
+│
+├── assets/
+│   ├──style.css - all design here/ dont add css on the php file
+│   │   
+│   ├── app.js
+│   │   
+│   └── images/
+│
+└── database/
+    └── smert.sql
