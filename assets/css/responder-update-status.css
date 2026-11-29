@@ -1,0 +1,1686 @@
+/* =========================================================
+   SMERT
+   Social Media Emergency Response Tracker
+   Responder - Update Incident Page
+
+   Formal Government / Emergency Response Design
+   ========================================================= */
+
+
+/* =========================================================
+   01. ROOT VARIABLES
+   ========================================================= */
+
+:root {
+    --primary: #b91c1c;
+    --primary-dark: #991b1b;
+    --primary-light: #fee2e2;
+
+    --secondary: #334155;
+    --secondary-dark: #1e293b;
+    --secondary-light: #f1f5f9;
+
+    --success: #15803d;
+    --success-dark: #166534;
+    --success-light: #dcfce7;
+
+    --warning: #b45309;
+    --warning-dark: #92400e;
+    --warning-light: #fef3c7;
+
+    --danger: #dc2626;
+    --danger-dark: #b91c1c;
+    --danger-light: #fee2e2;
+
+    --info: #0369a1;
+    --info-light: #e0f2fe;
+
+    --purple: #6d28d9;
+    --purple-light: #ede9fe;
+
+    --text: #172033;
+    --text-dark: #0f172a;
+    --text-medium: #475569;
+    --text-light: #64748b;
+    --text-muted: #94a3b8;
+
+    --border: #dbe2ea;
+    --border-light: #e9eef3;
+
+    --background: #f4f6f8;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+
+    --shadow-sm:
+        0 1px 2px rgba(15, 23, 42, 0.05);
+
+    --shadow:
+        0 4px 12px rgba(15, 23, 42, 0.07);
+
+    --shadow-md:
+        0 8px 24px rgba(15, 23, 42, 0.09);
+
+    --shadow-lg:
+        0 16px 40px rgba(15, 23, 42, 0.12);
+
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --transition:
+        all 0.2s ease;
+}
+
+
+/* =========================================================
+   02. PAGE BASE
+   ========================================================= */
+
+.responder-update-status-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 34px 50px;
+    background:
+        linear-gradient(
+            180deg,
+            #f8fafc 0%,
+            #f4f6f8 100%
+        );
+
+    color: var(--text);
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    box-sizing: border-box;
+}
+
+
+/* Make box sizing predictable */
+
+.responder-update-status-page *,
+.responder-update-status-page *::before,
+.responder-update-status-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   03. PAGE HEADER
+   ========================================================= */
+
+.responder-update-status-page .page-header {
+    width: 100%;
+    margin-bottom: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+
+.responder-update-status-page .page-header-content {
+    min-height: 118px;
+    padding: 26px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+
+/* Eyebrow */
+
+.responder-update-status-page .page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: 8px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+
+    color: var(--primary);
+}
+
+
+/* Page title */
+
+.responder-update-status-page .page-header h1 {
+    margin: 0;
+
+    color: var(--text-dark);
+
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+
+/* Page description */
+
+.responder-update-status-page .page-header p {
+    margin: 7px 0 0;
+
+    color: var(--text-light);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* Header actions */
+
+.responder-update-status-page .dashboard-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   04. BUTTON SYSTEM
+   ========================================================= */
+
+.responder-update-status-page .btn {
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 17px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.responder-update-status-page .btn:hover {
+    transform: translateY(-1px);
+}
+
+
+.responder-update-status-page .btn:active {
+    transform: translateY(0);
+}
+
+
+.responder-update-status-page .btn:focus-visible {
+    outline: 3px solid rgba(185, 28, 28, 0.18);
+    outline-offset: 2px;
+}
+
+
+/* Primary */
+
+.responder-update-status-page .btn-primary {
+    color: #ffffff;
+    background: var(--primary);
+    border-color: var(--primary);
+
+    box-shadow:
+        0 2px 5px rgba(185, 28, 28, 0.18);
+}
+
+
+.responder-update-status-page .btn-primary:hover {
+    color: #ffffff;
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+
+    box-shadow:
+        0 5px 12px rgba(185, 28, 28, 0.22);
+}
+
+
+/* Secondary */
+
+.responder-update-status-page .btn-secondary {
+    color: var(--secondary-dark);
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+
+.responder-update-status-page .btn-secondary:hover {
+    color: var(--text-dark);
+    background: var(--secondary-light);
+    border-color: #94a3b8;
+}
+
+
+/* Success */
+
+.responder-update-status-page .btn-success {
+    color: #ffffff;
+    background: var(--success);
+    border-color: var(--success);
+
+    box-shadow:
+        0 2px 5px rgba(21, 128, 61, 0.18);
+}
+
+
+.responder-update-status-page .btn-success:hover {
+    color: #ffffff;
+    background: var(--success-dark);
+    border-color: var(--success-dark);
+
+    box-shadow:
+        0 5px 12px rgba(21, 128, 61, 0.22);
+}
+
+
+/* Large buttons */
+
+.responder-update-status-page .btn-large {
+    min-height: 48px;
+    padding: 0 22px;
+
+    font-size: 14px;
+}
+
+
+/* Disabled */
+
+.responder-update-status-page .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   05. ALERTS
+   ========================================================= */
+
+.responder-update-status-page .alert {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 14px 17px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border-radius: var(--radius);
+    border: 1px solid;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    box-shadow: var(--shadow-sm);
+}
+
+
+.responder-update-status-page .alert-icon {
+    width: 28px;
+    height: 28px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 900;
+}
+
+
+/* Success */
+
+.responder-update-status-page .alert-success {
+    color: #166534;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+
+.responder-update-status-page .alert-success .alert-icon {
+    color: #ffffff;
+    background: var(--success);
+}
+
+
+/* Error */
+
+.responder-update-status-page .alert-error {
+    color: #991b1b;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+
+.responder-update-status-page .alert-error .alert-icon {
+    color: #ffffff;
+    background: var(--danger);
+}
+
+
+/* =========================================================
+   06. DASHBOARD PANELS
+   ========================================================= */
+
+.responder-update-status-page .dashboard-panel {
+    width: 100%;
+    margin-bottom: 22px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   07. PANEL HEADER
+   ========================================================= */
+
+.responder-update-status-page .panel-header {
+    min-height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 21px 25px;
+
+    border-bottom: 1px solid var(--border-light);
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #fbfcfd 100%
+        );
+
+    gap: 20px;
+}
+
+
+.responder-update-status-page .panel-eyebrow {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--primary);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+.responder-update-status-page .panel-header h2 {
+    margin: 0;
+
+    color: var(--text-dark);
+
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 750;
+}
+
+
+.responder-update-status-page .panel-header p {
+    margin: 6px 0 0;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   08. INCIDENT SUMMARY
+   ========================================================= */
+
+.responder-update-status-page .incident-update-summary {
+    position: relative;
+}
+
+
+/* Summary grid */
+
+.responder-update-status-page .incident-summary-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    border-bottom: 1px solid var(--border-light);
+}
+
+
+/* Individual summary item */
+
+.responder-update-status-page .incident-summary-item {
+    min-height: 105px;
+
+    padding: 20px 23px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-right: 1px solid var(--border-light);
+}
+
+
+.responder-update-status-page
+.incident-summary-item:last-child {
+    border-right: none;
+}
+
+
+/* Summary label */
+
+.responder-update-status-page .incident-summary-item > span {
+    margin-bottom: 8px;
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+
+/* Summary value */
+
+.responder-update-status-page .incident-summary-item strong {
+    color: var(--text-dark);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   09. INCIDENT DESCRIPTION
+   ========================================================= */
+
+.responder-update-status-page .incident-description {
+    padding: 21px 25px;
+
+    background: var(--surface-soft);
+}
+
+
+.responder-update-status-page .incident-description > span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+
+.responder-update-status-page .incident-description p {
+    margin: 0;
+
+    color: var(--text-medium);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    white-space: normal;
+}
+
+
+/* =========================================================
+   10. PRIORITY BADGES
+   ========================================================= */
+
+.responder-update-status-page .priority-badge {
+    min-height: 30px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 12px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+
+/* Low */
+
+.responder-update-status-page .priority-low {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+
+/* Normal */
+
+.responder-update-status-page .priority-normal {
+    color: #1e40af;
+    background: #dbeafe;
+    border: 1px solid #bfdbfe;
+}
+
+
+/* Medium */
+
+.responder-update-status-page .priority-medium {
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+
+
+/* High */
+
+.responder-update-status-page .priority-high {
+    color: #9a3412;
+    background: #ffedd5;
+    border: 1px solid #fed7aa;
+}
+
+
+/* Critical */
+
+.responder-update-status-page .priority-critical {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   11. STATUS BADGES
+   ========================================================= */
+
+.responder-update-status-page .status-badge {
+    min-height: 28px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 11px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+
+/* Assigned */
+
+.responder-update-status-page .status-assigned {
+    color: #1e40af;
+    background: #dbeafe;
+    border: 1px solid #bfdbfe;
+}
+
+
+/* Responding */
+
+.responder-update-status-page .status-responding {
+    color: #7c2d12;
+    background: #ffedd5;
+    border: 1px solid #fed7aa;
+}
+
+
+/* On Scene */
+
+.responder-update-status-page .status-on_scene {
+    color: #6d28d9;
+    background: #ede9fe;
+    border: 1px solid #ddd6fe;
+}
+
+
+/* In Progress */
+
+.responder-update-status-page .status-in_progress {
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+}
+
+
+/* Resolved */
+
+.responder-update-status-page .status-resolved {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+
+/* Pending */
+
+.responder-update-status-page .status-pending {
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+
+
+/* New */
+
+.responder-update-status-page .status-new {
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+}
+
+
+/* Reported */
+
+.responder-update-status-page .status-reported {
+    color: #9a3412;
+    background: #ffedd5;
+    border: 1px solid #fed7aa;
+}
+
+
+/* =========================================================
+   12. ACCEPT INCIDENT PANEL
+   ========================================================= */
+
+.responder-update-status-page .incident-accept-panel {
+    border-top: 3px solid var(--success);
+}
+
+
+/* Confirmation area */
+
+.responder-update-status-page .action-confirmation {
+    margin: 24px 25px;
+
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    border: 1px solid #bbf7d0;
+    border-radius: var(--radius);
+
+    background:
+        linear-gradient(
+            135deg,
+            #f0fdf4 0%,
+            #f7fff9 100%
+        );
+}
+
+
+/* Confirmation icon */
+
+.responder-update-status-page
+.action-confirmation-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #dcfce7;
+
+    font-size: 24px;
+
+    border: 1px solid #bbf7d0;
+}
+
+
+/* Confirmation content */
+
+.responder-update-status-page
+.action-confirmation-content {
+    min-width: 0;
+}
+
+
+.responder-update-status-page
+.action-confirmation-content h3 {
+    margin: 0 0 5px;
+
+    color: #14532d;
+
+    font-size: 15px;
+    font-weight: 750;
+}
+
+
+.responder-update-status-page
+.action-confirmation-content p {
+    margin: 0;
+
+    color: #4b6353;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Form */
+
+.responder-update-status-page .incident-action-form {
+    padding: 0 25px 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* =========================================================
+   13. STATUS UPDATE PANEL
+   ========================================================= */
+
+.responder-update-status-page .status-update-panel {
+    border-top: 3px solid var(--primary);
+}
+
+
+/* Status form */
+
+.responder-update-status-page .status-update-form {
+    padding: 25px;
+}
+
+
+/* =========================================================
+   14. STATUS OPTIONS
+   ========================================================= */
+
+.responder-update-status-page .status-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+
+/* Individual status option */
+
+.responder-update-status-page .status-option {
+    position: relative;
+
+    min-height: 88px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 17px 18px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    background: #ffffff;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.responder-update-status-page .status-option:hover {
+    border-color: #b7c1ce;
+
+    background: #fbfcfd;
+
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.06);
+
+    transform: translateY(-1px);
+}
+
+
+/* Hide native radio */
+
+.responder-update-status-page
+.status-option input[type="radio"] {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* Custom radio circle */
+
+.responder-update-status-page
+.status-option::before {
+    content: "";
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    margin-right: 14px;
+
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* Selected */
+
+.responder-update-status-page
+.status-option:has(input[type="radio"]:checked) {
+    border-color: var(--primary);
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffafa 0%,
+            #ffffff 100%
+        );
+
+    box-shadow:
+        0 0 0 2px rgba(185, 28, 28, 0.08);
+}
+
+
+.responder-update-status-page
+.status-option:has(input[type="radio"]:checked)::before {
+    border-color: var(--primary);
+
+    background:
+        radial-gradient(
+            circle,
+            var(--primary) 0,
+            var(--primary) 5px,
+            #ffffff 6px,
+            #ffffff 100%
+        );
+
+    box-shadow:
+        0 0 0 3px rgba(185, 28, 28, 0.08);
+}
+
+
+/* Status content */
+
+.responder-update-status-page .status-option-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+.responder-update-status-page .status-option-content strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--text-dark);
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+
+.responder-update-status-page .status-option-content small {
+    display: block;
+
+    color: var(--text-light);
+
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+
+/* Disabled */
+
+.responder-update-status-page .status-option-disabled {
+    opacity: 0.48;
+
+    background: #f8fafc;
+
+    cursor: not-allowed;
+}
+
+
+.responder-update-status-page
+.status-option-disabled:hover {
+    border-color: var(--border);
+
+    background: #f8fafc;
+
+    box-shadow: none;
+
+    transform: none;
+}
+
+
+/* =========================================================
+   15. STATUS UPDATE ACTIONS
+   ========================================================= */
+
+.responder-update-status-page .status-update-actions {
+    margin-top: 22px;
+    padding-top: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    border-top: 1px solid var(--border-light);
+}
+
+
+/* =========================================================
+   16. EMPTY STATE
+   ========================================================= */
+
+.responder-update-status-page .empty-state {
+    padding: 45px 25px;
+
+    text-align: center;
+}
+
+
+.responder-update-status-page .empty-state-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: var(--success);
+
+    background: var(--success-light);
+
+    border: 1px solid #bbf7d0;
+
+    font-size: 24px;
+    font-weight: 900;
+}
+
+
+.responder-update-status-page .empty-state h3 {
+    margin: 0 0 7px;
+
+    color: var(--text-dark);
+
+    font-size: 17px;
+    font-weight: 750;
+}
+
+
+.responder-update-status-page .empty-state p {
+    max-width: 520px;
+
+    margin: 0 auto;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   17. STATUS FLOW
+   ========================================================= */
+
+.responder-update-status-page .status-flow-panel {
+    margin-bottom: 0;
+}
+
+
+/* Flow container */
+
+.responder-update-status-page .status-flow {
+    min-height: 125px;
+
+    padding: 28px 30px;
+
+    display: flex;
+    align-items: flex-start;
+
+    background: #ffffff;
+}
+
+
+/* Flow step */
+
+.responder-update-status-page .status-flow-step {
+    position: relative;
+
+    min-width: 105px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* Number */
+
+.responder-update-status-page .status-flow-number {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 9px;
+
+    border-radius: 50%;
+
+    color: #64748b;
+
+    background: #f1f5f9;
+
+    border: 2px solid #cbd5e1;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Label */
+
+.responder-update-status-page .status-flow-step strong {
+    color: var(--text-light);
+
+    font-size: 11px;
+    font-weight: 750;
+
+    white-space: nowrap;
+}
+
+
+/* Completed step */
+
+.responder-update-status-page
+.status-flow-step.completed
+.status-flow-number {
+    color: #ffffff;
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(185, 28, 28, 0.08);
+}
+
+
+.responder-update-status-page
+.status-flow-step.completed strong {
+    color: var(--text-dark);
+}
+
+
+/* Flow line */
+
+.responder-update-status-page .status-flow-line {
+    flex: 1;
+
+    height: 2px;
+
+    min-width: 20px;
+
+    margin-top: 18px;
+
+    background: #e2e8f0;
+}
+
+
+/* =========================================================
+   18. LOCATION / TEXT HANDLING
+   ========================================================= */
+
+.responder-update-status-page
+.incident-summary-item strong {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   19. SCROLLBAR
+   ========================================================= */
+
+.responder-update-status-page::-webkit-scrollbar {
+    width: 8px;
+}
+
+
+.responder-update-status-page::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+
+.responder-update-status-page::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+
+.responder-update-status-page::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+
+/* =========================================================
+   20. TABLET RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .responder-update-status-page {
+        padding: 25px 24px 40px;
+    }
+
+
+    .responder-update-status-page
+    .page-header-content {
+        padding: 23px 24px;
+    }
+
+
+    .responder-update-status-page
+    .incident-summary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    .responder-update-status-page
+    .incident-summary-item:nth-child(2) {
+        border-right: none;
+    }
+
+
+    .responder-update-status-page
+    .incident-summary-item:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--border-light);
+    }
+
+
+    .responder-update-status-page
+    .status-flow {
+        overflow-x: auto;
+
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+
+    .responder-update-status-page
+    .status-flow-step {
+        min-width: 110px;
+    }
+}
+
+
+/* =========================================================
+   21. MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .responder-update-status-page {
+        padding: 18px 15px 35px;
+    }
+
+
+    /* Header */
+
+    .responder-update-status-page
+    .page-header-content {
+        min-height: auto;
+
+        padding: 21px 19px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 18px;
+    }
+
+
+    .responder-update-status-page
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+
+    .responder-update-status-page
+    .dashboard-header-actions {
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    .responder-update-status-page
+    .dashboard-header-actions .btn {
+        width: 100%;
+    }
+
+
+    /* Alerts */
+
+    .responder-update-status-page .alert {
+        align-items: flex-start;
+    }
+
+
+    /* Panels */
+
+    .responder-update-status-page .panel-header {
+        min-height: auto;
+
+        padding: 19px;
+
+        align-items: flex-start;
+    }
+
+
+    .responder-update-status-page
+    .panel-header h2 {
+        font-size: 17px;
+    }
+
+
+    /* Incident summary */
+
+    .responder-update-status-page
+    .incident-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .responder-update-status-page
+    .incident-summary-item {
+        min-height: auto;
+
+        padding: 16px 19px;
+
+        border-right: none;
+
+        border-bottom: 1px solid var(--border-light);
+    }
+
+
+    .responder-update-status-page
+    .incident-summary-item:last-child {
+        border-bottom: none;
+    }
+
+
+    /* Description */
+
+    .responder-update-status-page
+    .incident-description {
+        padding: 19px;
+    }
+
+
+    /* Accept */
+
+    .responder-update-status-page
+    .action-confirmation {
+        margin: 19px;
+
+        padding: 17px;
+
+        align-items: flex-start;
+    }
+
+
+    .responder-update-status-page
+    .action-confirmation-icon {
+        width: 44px;
+        height: 44px;
+
+        font-size: 20px;
+    }
+
+
+    .responder-update-status-page
+    .incident-action-form {
+        padding: 0 19px 19px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .responder-update-status-page
+    .incident-action-form .btn {
+        width: 100%;
+    }
+
+
+    /* Status update */
+
+    .responder-update-status-page
+    .status-update-form {
+        padding: 19px;
+    }
+
+
+    .responder-update-status-page
+    .status-options {
+        grid-template-columns: 1fr;
+    }
+
+
+    .responder-update-status-page
+    .status-option {
+        min-height: 82px;
+    }
+
+
+    .responder-update-status-page
+    .status-update-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .responder-update-status-page
+    .status-update-actions .btn {
+        width: 100%;
+    }
+
+
+    /* Flow */
+
+    .responder-update-status-page
+    .status-flow {
+        padding: 24px 20px;
+
+        overflow-x: auto;
+
+        align-items: flex-start;
+    }
+
+
+    .responder-update-status-page
+    .status-flow-step {
+        min-width: 92px;
+    }
+
+
+    .responder-update-status-page
+    .status-flow-number {
+        width: 34px;
+        height: 34px;
+    }
+
+
+    .responder-update-status-page
+    .status-flow-line {
+        min-width: 18px;
+
+        margin-top: 16px;
+    }
+}
+
+
+/* =========================================================
+   22. SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .responder-update-status-page {
+        padding: 12px 10px 30px;
+    }
+
+
+    .responder-update-status-page
+    .page-header {
+        border-radius: 8px;
+    }
+
+
+    .responder-update-status-page
+    .page-header-content {
+        padding: 18px 16px;
+    }
+
+
+    .responder-update-status-page
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+
+    .responder-update-status-page
+    .page-header p {
+        font-size: 12px;
+    }
+
+
+    .responder-update-status-page
+    .dashboard-header-actions {
+        grid-template-columns: 1fr;
+    }
+
+
+    .responder-update-status-page
+    .dashboard-panel {
+        border-radius: 8px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .responder-update-status-page
+    .panel-header {
+        padding: 17px 16px;
+    }
+
+
+    .responder-update-status-page
+    .incident-summary-item {
+        padding: 15px 16px;
+    }
+
+
+    .responder-update-status-page
+    .incident-description {
+        padding: 16px;
+    }
+
+
+    .responder-update-status-page
+    .action-confirmation {
+        margin: 16px;
+
+        padding: 15px;
+
+        gap: 12px;
+    }
+
+
+    .responder-update-status-page
+    .action-confirmation-content h3 {
+        font-size: 14px;
+    }
+
+
+    .responder-update-status-page
+    .action-confirmation-content p {
+        font-size: 12px;
+    }
+
+
+    .responder-update-status-page
+    .incident-action-form {
+        padding: 0 16px 16px;
+    }
+
+
+    .responder-update-status-page
+    .status-update-form {
+        padding: 16px;
+    }
+
+
+    .responder-update-status-page
+    .status-option {
+        padding: 15px;
+    }
+
+
+    .responder-update-status-page
+    .status-option-content strong {
+        font-size: 13px;
+    }
+
+
+    .responder-update-status-page
+    .status-option-content small {
+        font-size: 11px;
+    }
+
+
+    .responder-update-status-page
+    .status-flow {
+        padding: 21px 15px;
+    }
+}
+
+
+/* =========================================================
+   23. ACCESSIBILITY
+   ========================================================= */
+
+.responder-update-status-page
+.status-option input[type="radio"]:focus-visible
++ .status-option-content {
+    outline: 2px solid rgba(185, 28, 28, 0.25);
+    outline-offset: 3px;
+}
+
+
+/* Respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .responder-update-status-page *,
+    .responder-update-status-page *::before,
+    .responder-update-status-page *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
